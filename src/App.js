@@ -47,33 +47,26 @@ function App() {
     setError(null);
 
     try {
-      const response = await fetch('https://api.openai.com/v1/chat/completions', {
+      // Use backend proxy to avoid CORS issues
+      const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:3001';
+      const response = await fetch(`${apiUrl}/api/chat`, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${process.env.REACT_APP_OPENAI_API_KEY || ''}`
+          'Content-Type': 'application/json'
         },
-        body: JSON.stringify({
-          model: 'gpt-3.5-turbo',
-          messages: [
-            { role: 'system', content: 'You are a helpful assistant.' },
-            { role: 'user', content: prompt.trim() }
-          ],
-          max_tokens: 500,
-          temperature: 0.7
-        })
+        body: JSON.stringify({ prompt: prompt.trim() })
       });
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}));
         throw new Error(
-          errorData.error?.message || 
+          errorData.error || 
           `API Error: ${response.status} ${response.statusText}`
         );
       }
 
       const data = await response.json();
-      const aiResponse = data.choices[0]?.message?.content || 'No response received';
+      const aiResponse = data.response || 'No response received';
 
       // Add AI response
       const aiMessage = {

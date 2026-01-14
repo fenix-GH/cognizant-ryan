@@ -15,6 +15,7 @@ A modern, responsive AI-integrated web application built with React that allows 
 ## Tech Stack
 
 - **React 18.2.0**: Modern React with hooks
+- **Express.js**: Backend proxy server to handle API requests
 - **CSS3**: Custom styling with gradients and animations
 - **OpenAI API**: GPT-3.5-turbo for AI responses
 
@@ -41,12 +42,33 @@ A modern, responsive AI-integrated web application built with React that allows 
    
    Create a `.env` file in the root directory:
    ```env
-   REACT_APP_OPENAI_API_KEY=your_openai_api_key_here
+   OPENAI_API_KEY=your_openai_api_key_here
+   PORT=3001
    ```
    
-   **Important**: Replace `your_openai_api_key_here` with your actual OpenAI API key.
+   **Important**: 
+   - Replace `your_openai_api_key_here` with your actual OpenAI API key
+   - The API key is now stored on the backend server (more secure)
+   - The backend runs on port 3001 by default
 
-4. **Start the development server**
+4. **Start the application**
+   
+   You have two options:
+   
+   **Option A: Run both servers together (recommended)**
+   ```bash
+   npm run dev
+   ```
+   This will start both the backend server (port 3001) and frontend (port 3000) simultaneously.
+   
+   **Option B: Run servers separately**
+   
+   Terminal 1 - Start backend server:
+   ```bash
+   npm run server
+   ```
+   
+   Terminal 2 - Start frontend:
    ```bash
    npm start
    ```
@@ -54,6 +76,8 @@ A modern, responsive AI-integrated web application built with React that allows 
 5. **Open your browser**
    
    The app will automatically open at [http://localhost:3000](http://localhost:3000)
+   
+   **Note**: Make sure the backend server is running on port 3001 for the app to work properly.
 
 ## Usage
 
@@ -63,36 +87,18 @@ A modern, responsive AI-integrated web application built with React that allows 
 4. View your conversation history
 5. Use "Clear History" button to remove all messages
 
-## Project Structure
-
-```
-cognizant-ryan/
-├── public/
-│   └── index.html
-├── src/
-│   ├── components/
-│   │   ├── Header.js          # App header with clear button
-│   │   ├── Header.css
-│   │   ├── ChatMessage.js     # Individual message component
-│   │   ├── ChatMessage.css
-│   │   ├── InputArea.js       # Input form component
-│   │   └── InputArea.css
-│   ├── App.js                 # Main app component
-│   ├── App.css
-│   ├── index.js               # Entry point
-│   └── index.css
-├── .gitignore
-├── package.json
-└── README.md
-```
-
 ## API Configuration
 
-The app uses OpenAI's Chat Completions API. The configuration can be modified in `src/App.js`:
+The app uses OpenAI's Chat Completions API through a backend proxy server. The configuration can be modified in `server.js`:
 
 - **Model**: Currently set to `gpt-3.5-turbo` (can be changed to `gpt-4` if you have access)
 - **Max Tokens**: 500 (adjustable)
 - **Temperature**: 0.7 (adjustable for creativity)
+
+**Why a backend proxy?**
+- Prevents CORS issues when calling OpenAI API from the browser
+- Keeps API keys secure on the server (never exposed to the client)
+- Better security and follows best practices
 
 ## Error Handling
 
@@ -125,8 +131,10 @@ This creates an optimized build in the `build` folder that can be deployed to an
 ## Notes
 
 - Chat history is stored in browser localStorage and persists across sessions
-- The API key is stored in environment variables and should never be committed to version control
+- The API key is stored in environment variables on the backend server and should never be committed to version control
 - The app is fully responsive and works on mobile devices
+- The backend server handles all API requests to avoid CORS issues
+- Make sure both servers are running for the app to function properly
 
 ## License
 
@@ -136,4 +144,4 @@ This project was created for the Cognizant Frontend Engineer Technical Assessmen
 
 **Author**: Ryan Nabozniak  
 **Assessment**: Frontend Engineer Technical Assessment  
-**Date**: 2024
+
